@@ -57,7 +57,6 @@ modules:
           - org.jellyfin.JellyfinServer
           - org.kde.kdenlive
           - fr.handbrake.ghb
-          - com.github.finefindus.eyedropper
           - dev.pulsar_edit.Pulsar
           - com.heroicgameslauncher.hgl
           - com.vivaldi.Vivaldi
