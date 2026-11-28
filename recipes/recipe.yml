@@ -21,7 +21,7 @@ modules:
       - rd.driver.pre=vfio_pci
       - vfio-pci.ids=10de:2482,10de:228b
       - hugepagesz=2M
-      - hugepages=4096
+      - hugepages=5120
       - module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nouveau
 
   - type: dnf
