@@ -14,6 +14,14 @@ modules:
       - source: system
         destination: "/"
 
+  - type: kargs
+    kargs:
+      - iommu=pt
+      - vfio-pci.ids=10de:2482,10de:228b
+      - rd.driver.pre=vfio-pci
+      - hugepagesz=2M
+      - hugepages=5120
+
   - type: dnf
     repos:
       cleanup: true
