@@ -16,11 +16,13 @@ modules:
 
   - type: kargs
     kargs:
+      - intel_iommu=on
       - iommu=pt
+      - rd.driver.pre=vfio_pci
       - vfio-pci.ids=10de:2482,10de:228b
-      - rd.driver.pre=vfio-pci
       - hugepagesz=2M
-      - hugepages=5120
+      - hugepages=4096
+      - module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nouveau
 
   - type: dnf
     repos:
