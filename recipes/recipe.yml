@@ -1,5 +1,7 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: liquid-os
-description: My personal OS image.
+description: Aurora-DX, GPU NVIDIA in passthrough verso VM
 base-image: ghcr.io/ublue-os/aurora-dx-nvidia-open
 image-version: stable
 
@@ -9,11 +11,7 @@ modules:
       - source: system
         destination: /
 
-  - type: files
-    files:
-      - source: system
-        destination: "/"
-
+  # Passthrough GPU NVIDIA (10de:2482 + audio 10de:228b) e hugepages per la VM
   - type: kargs
     kargs:
       - intel_iommu=on
@@ -32,53 +30,60 @@ modules:
     install:
       skip-unavailable: true
       packages:
+        # Strumenti
         - krdc
         - zenity
         - starship
+        # Account online KDE
         - kaccounts-integration
+        - kaccounts-integration-qt6
         - kaccounts-providers
         - signon-ui
         - kio-gdrive
+        # KDE PIM
         - kdepim-addons
-        - kaccounts-integration-qt6
         - kdepim-runtime
-        - kalendar
+        - merkuro
         - akonadi
         - akonadi-calendar
         - akonadi-import-wizard
-        # webkit shit
+        # Dipendenze WebKit
         - gstreamer1-plugins-base
         - gstreamer1-plugins-good
         - gstreamer1-plugins-bad-free
-        
+
   - type: default-flatpaks
     configurations:
       - notify: false
         scope: system
         install:
+          # Comunicazione
           - org.telegram.desktop
           - com.rtosta.zapzap
-          - org.videolan.VLC
+          - org.signal.Signal
+          # Browser e ufficio
+          - com.vivaldi.Vivaldi
+          - org.onlyoffice.desktopeditors
+          - dev.pulsar_edit.Pulsar
+          # Grafica, foto, video
           - org.kde.krita
           - org.inkscape.Inkscape
           - org.darktable.Darktable
           - org.blender.Blender
-          - org.onlyoffice.desktopeditors
-          - com.transmissionbt.Transmission
-          - org.jellyfin.JellyfinServer
           - org.kde.kdenlive
           - fr.handbrake.ghb
-          - dev.pulsar_edit.Pulsar
-          - com.heroicgameslauncher.hgl
-          - com.vivaldi.Vivaldi
-          - net.lutris.Lutris
-          - org.signal.Signal
           - com.obsproject.Studio
-          - dev.pulsar_edit.Pulsar
+          - org.videolan.VLC
+          # Rete e media server
+          - com.transmissionbt.Transmission
+          - org.jellyfin.JellyfinServer
+          # Gaming
+          - com.heroicgameslauncher.hgl
+          - net.lutris.Lutris
+          # Periferiche
           - org.openrgb.OpenRGB
 
-  - type: script
-    scripts:
-      - install-cursor.sh
+  # Rigenera l'initramfs: include la config dracut di vfio
+  - type: initramfs
 
   - type: signing
