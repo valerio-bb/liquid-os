@@ -22,7 +22,7 @@ modules:
       - hugepages=5120
       - module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nouveau
 
- - type: dnf
+  - type: dnf
     repos:
       cleanup: true
       copr:
