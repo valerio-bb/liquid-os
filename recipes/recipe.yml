@@ -32,6 +32,7 @@ modules:
     install:
       skip-unavailable: true
       packages:
+        - krdc
         - zenity
         - starship
         - kaccounts-integration
