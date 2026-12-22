@@ -22,13 +22,12 @@ modules:
       - hugepages=5120
       - module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nouveau
 
-  - type: dnf
+ - type: dnf
     repos:
       cleanup: true
       copr:
         - atim/starship
     install:
-      skip-unavailable: true
       packages:
         # Strumenti
         - krdc
@@ -40,13 +39,19 @@ modules:
         - kaccounts-providers
         - signon-ui
         - kio-gdrive
-        # KDE PIM
-        - kdepim-addons
+        # KDE PIM dall'immagine
+        # Aurora rimuove akonadi-server e -mysql dalla base
+        - akonadi-server
+        - akonadi-server-mysql
         - kdepim-runtime
-        - merkuro
-        - akonadi
+        - kdepim-addons
         - akonadi-calendar
         - akonadi-import-wizard
+        - kontact
+        - kmail
+        - kmail-account-wizard
+        - korganizer
+        - kaddressbook
         # Dipendenze WebKit
         - gstreamer1-plugins-base
         - gstreamer1-plugins-good
